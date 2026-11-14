@@ -1,0 +1,82 @@
+:root{
+  /* ---- base: azul de marca (tomado de los mockups de Crea) ---- */
+  --blue-50:#EDF3FF;--blue-100:#D8E5FF;--blue-200:#AECBFF;--blue-300:#7FA9FF;--blue-400:#4D87FF;
+  --blue-500:#1668FF;--blue-600:#0A52E0;--blue-700:#083FB0;--blue-800:#062E80;--blue-900:#051F57;--blue-950:#03122F;
+  /* ---- base: cian/celeste de los degradés 3D ---- */
+  --cyan-300:#8FD8FF;--cyan-400:#4FBEFF;--cyan-500:#1F9CF0;--cyan-600:#1478BE;
+  /* ---- base: tinta (fondo real de la marca: casi negro azulado) ---- */
+  --ink-950:#070A11;--ink-900:#0B1018;--ink-850:#0F1520;--ink-800:#141A26;--ink-700:#1D2532;--ink-600:#2A3342;
+  --slate-500:#5C687C;--slate-400:#8A93A6;--slate-300:#B4BCC9;--slate-200:#D5DAE3;--slate-100:#E8EBF1;--slate-50:#F4F6FA;
+  --white:#FFFFFF;
+  /* ---- base: semánticos (verde de dato positivo tomado de los dashboards) ---- */
+  --green-500:#2FD8A0;--amber-500:#E8A33D;--red-500:#E5484D;
+
+  /* ================= alias semánticos — MODO CLARO ================= */
+  --bg-page:var(--white);
+  --bg-subtle:var(--slate-50);
+  --bg-inverse:var(--ink-950);
+  --surface-card:var(--white);
+  --surface-raised:var(--slate-50);
+  --surface-glass:rgba(255,255,255,.62);
+  --surface-glass-strong:rgba(255,255,255,.82);
+  --glass-border:rgba(7,10,17,.08);
+  --glass-blur:18px;
+
+  --text-strong:var(--ink-950);
+  --text-body:var(--ink-700);
+  --text-muted:var(--slate-500);
+  --text-inverse:var(--white);
+  --text-accent:var(--blue-600);
+
+  --border-subtle:rgba(7,10,17,.09);
+  --border-strong:rgba(7,10,17,.16);
+
+  --accent:var(--blue-500);
+  --accent-hover:var(--blue-600);
+  --accent-press:var(--blue-700);
+  --accent-soft:var(--blue-50);
+  --accent-soft-border:var(--blue-200);
+  --accent-contrast:var(--white);
+
+  --success:var(--green-500);--warning:var(--amber-500);--danger:var(--red-500);
+  --focus-ring:rgba(22,104,255,.42);
+
+  --glow-a:rgba(22,104,255,.36);
+  --glow-b:rgba(79,190,255,.26);
+  --glow-c:rgba(8,63,176,.22);
+  --grid-line:rgba(7,10,17,.06);
+}
+
+/* ================= MODO OSCURO (modo nativo de la marca) ================= */
+:root[data-theme="dark"],.dark{
+  --bg-page:var(--ink-950);
+  --bg-subtle:var(--ink-900);
+  --bg-inverse:var(--white);
+  --surface-card:var(--ink-850);
+  --surface-raised:var(--ink-800);
+  --surface-glass:rgba(255,255,255,.055);
+  --surface-glass-strong:rgba(255,255,255,.10);
+  --glass-border:rgba(255,255,255,.09);
+
+  --text-strong:var(--white);
+  --text-body:var(--slate-300);
+  --text-muted:var(--slate-400);
+  --text-inverse:var(--ink-950);
+  --text-accent:var(--blue-400);
+
+  --border-subtle:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.16);
+
+  --accent:var(--blue-500);
+  --accent-hover:var(--blue-400);
+  --accent-press:var(--blue-600);
+  --accent-soft:rgba(22,104,255,.14);
+  --accent-soft-border:rgba(22,104,255,.30);
+  --accent-contrast:var(--white);
+
+  --focus-ring:rgba(77,135,255,.55);
+  --glow-a:rgba(22,104,255,.55);
+  --glow-b:rgba(79,190,255,.30);
+  --glow-c:rgba(5,31,87,.80);
+  --grid-line:rgba(255,255,255,.045);
+}

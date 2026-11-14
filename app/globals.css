@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap");
+
+@import "../styles/tokens/colors.css";
+@import "../styles/tokens/typography.css";
+@import "../styles/tokens/spacing.css";
+@import "../styles/tokens/effects.css";
+@import "../styles/tokens/motion.css";
+@import "../styles/tokens/base.css";
+@import "../styles/responsive.css";
+
+html{
+  color-scheme: dark;
+}
+html[data-theme="light"]{
+  color-scheme: light;
+}
+body{
+  transition: background var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+}
