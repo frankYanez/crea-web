@@ -100,3 +100,10 @@
 @media (prefers-reduced-motion:reduce){.crea-pt-pulse,.crea-pt-dot{display:none}}
 /* decorative handwritten notes overlap the artwork on small screens */
 @media (max-width:700px){.crea-handnote{display:none !important}}
+
+/* work carousel: real projects with looping video previews */
+.crea-work-track{display:flex;gap:var(--grid-gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.crea-work-track::-webkit-scrollbar{display:none}
+.crea-work-slide{flex:0 0 calc((100% - var(--grid-gap)) / 2);scroll-snap-align:start;min-width:0}
+@media (max-width:760px){ .crea-work-slide{flex-basis:88%} }
+.crea-work-slide--mobile{flex-basis:min(72%,300px)}
