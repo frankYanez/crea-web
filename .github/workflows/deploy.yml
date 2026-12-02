@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - run: npm run build
       # Hostinger Git deploy serves a branch as-is, so publish the static export to `deploy`.
       - name: Publish out/ to deploy branch
