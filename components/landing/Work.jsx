@@ -54,8 +54,12 @@ function WorkVideo({ file, name, phone }) {
     io.observe(v);
     return () => io.disconnect();
   }, [file]);
-  return <video ref={ref} key={file} src={VIDEO(file + '.mp4')} poster={VIDEO(file + '.jpg')} aria-label={'Vista previa de ' + name}
-    muted loop playsInline preload="metadata" style={{ display: 'block', width: '100%', aspectRatio: phone ? '1000 / 2040' : '16 / 9', objectFit: 'cover', background: phone ? '#000' : 'var(--ink-900)' }} />;
+  const poster = VIDEO(file + (phone ? '.webp' : '.jpg'));
+  return <video ref={ref} key={file} poster={poster} aria-label={'Vista previa de ' + name}
+    muted loop playsInline preload="metadata" style={{ display: 'block', width: '100%', aspectRatio: phone ? '1000 / 2040' : '16 / 9', objectFit: 'cover', background: phone ? 'transparent' : 'var(--ink-900)' }}>
+    {phone ? <source src={VIDEO(file + '.webm')} type="video/webm" /> : null}
+    <source src={VIDEO(file + '.mp4')} type="video/mp4" />
+  </video>;
 }
 
 function WorkCard({ project }) {
@@ -64,7 +68,7 @@ function WorkCard({ project }) {
   const phone = file === project.mobile;
   return <article style={{ display: 'grid', gap: 14 }}>
     {phone
-      ? <div style={{ width: '100%', maxWidth: 260, margin: '0 auto', borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: '#000' }}>
+      ? <div style={{ width: '100%', maxWidth: 260, margin: '0 auto', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
           <WorkVideo file={file} name={project.name} phone />
         </div>
       : <BrowserMockup url={project.url} tone="dark">
