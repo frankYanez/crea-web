@@ -55,9 +55,12 @@ function WorkVideo({ file, name, phone }) {
     return () => io.disconnect();
   }, [file]);
   const poster = VIDEO(file + (phone ? '.webp' : '.jpg'));
+  // The phone clips are opaque on black (Safari ignores WebM alpha), so the poster's alpha
+  // channel is used as a CSS mask to cut out the phone silhouette on any page background.
+  const maskUrl = 'url(' + poster + ')';
+  const mask = { WebkitMaskImage: maskUrl, maskImage: maskUrl, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' };
   return <video ref={ref} key={file} poster={poster} aria-label={'Vista previa de ' + name}
-    muted loop playsInline preload="metadata" style={{ display: 'block', width: '100%', aspectRatio: phone ? '1000 / 2040' : '16 / 9', objectFit: 'cover', background: phone ? 'transparent' : 'var(--ink-900)' }}>
-    {phone ? <source src={VIDEO(file + '.webm')} type="video/webm" /> : null}
+    muted loop playsInline preload="metadata" style={{ display: 'block', width: '100%', aspectRatio: phone ? '1000 / 2040' : '16 / 9', objectFit: 'cover', background: phone ? 'transparent' : 'var(--ink-900)', ...(phone ? mask : null) }}>
     <source src={VIDEO(file + '.mp4')} type="video/mp4" />
   </video>;
 }
@@ -68,7 +71,7 @@ function WorkCard({ project }) {
   const phone = file === project.mobile;
   return <article style={{ display: 'grid', gap: 14 }}>
     {phone
-      ? <div style={{ width: '100%', maxWidth: 260, margin: '0 auto', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+      ? <div style={{ width: '100%', maxWidth: 260, margin: '0 auto' }}>
           <WorkVideo file={file} name={project.name} phone />
         </div>
       : <BrowserMockup url={project.url} tone="dark">
