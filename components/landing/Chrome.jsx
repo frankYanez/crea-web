@@ -67,7 +67,11 @@ export function SiteFooter() {
   const { theme } = useTheme();
   const cols = [['Servicios', ['Publicidad', 'Páginas web', 'Apps mobile', 'Sistemas a medida']],
     ['Agencia', ['Nosotros', 'Proyectos', 'Proceso', 'Recursos']],
-    ['Contacto', ['hola@crea.com', '+54 249 000 0000', 'Tandil, Argentina']]];
+    ['Contacto', [
+      ['crealideresenestrategia@gmail.com', 'mailto:crealideresenestrategia@gmail.com'],
+      ['+57 317 327 8930', 'tel:+573173278930'],
+      ['Calle 11 #28-62, Local 101, C.C. Van Ghot, Bogotá', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Centro Comercial Van Ghot, Calle 11 #28-62, Bogotá')],
+    ]]];
   return <footer id="contacto" style={{ borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-page)' }}>
     <div className="crea-container crea-footer-grid" style={{ paddingBlock: '56px 32px' }}>
       <Reveal style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
@@ -79,7 +83,11 @@ export function SiteFooter() {
       {cols.map(([t, items], c) => (
         <Reveal key={t} delay={120 * (c + 1)} style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
           <span className="crea-footer-title">{t}</span>
-          {items.map(i => <a key={i} href="#top" className="crea-footer-link">{i}</a>)}
+          {items.map(i => {
+            const [label, href] = Array.isArray(i) ? i : [i, '#top'];
+            const ext = href.startsWith('http');
+            return <a key={label} href={href} className={"crea-footer-link" + (Array.isArray(i) ? " crea-footer-link--raw" : "")} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : null)}>{label}</a>;
+          })}
         </Reveal>))}
       <Reveal delay={520} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
         {['linkedin', 'instagram', 'youtube'].map(n =>

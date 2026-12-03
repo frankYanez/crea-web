@@ -112,3 +112,6 @@
 @media (max-width:760px){ .crea-work-track{--sw:78vw} }
 @media (max-width:560px){ .crea-work-track{--sw:66vw} }
 @media (prefers-reduced-motion:reduce){ .crea-work-slide,.crea-work-media,.crea-work-cap{transform:none !important;will-change:auto} }
+
+/* contact details keep their natural casing (email, address) */
+.crea-footer-link--raw{text-transform:none;letter-spacing:0;overflow-wrap:anywhere;line-height:1.45}
