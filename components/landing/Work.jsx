@@ -70,6 +70,7 @@ function WorkCard({ project }) {
   const file = (isMobile && project.mobile) || project.desktop || project.mobile;
   const phone = file === project.mobile;
   return <article style={{ display: 'grid', gap: 14 }}>
+    <div className="crea-work-media">
     {phone
       ? <div style={{ width: '100%', maxWidth: 260, margin: '0 auto' }}>
           <WorkVideo file={file} name={project.name} phone />
@@ -77,8 +78,9 @@ function WorkCard({ project }) {
       : <BrowserMockup url={project.url} tone="dark">
           <WorkVideo file={file} name={project.name} />
         </BrowserMockup>}
-    <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={'Ver ' + project.name}
-      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, color: 'inherit', textDecoration: 'none' }}>
+    </div>
+    <a className="crea-work-cap" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={'Ver ' + project.name}
+      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, color: 'inherit', textDecoration: 'none', ...(phone ? { width: '100%', maxWidth: 260, margin: '0 auto' } : null) }}>
       <span style={{ display: 'grid', gap: 2 }}>
         <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--text-subtitle)', letterSpacing: 'var(--tracking-tight)', color: 'var(--text-strong)' }}>{project.name}</span>
         <span style={{ fontFamily: 'var(--font-sans)', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{project.type}</span>
@@ -99,11 +101,33 @@ export function Projects() {
     if (!t) return;
     setEdge({ start: t.scrollLeft <= 4, end: t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 });
   }, []);
+  const parallax = React.useCallback(() => {
+    const t = trackRef.current;
+    if (!t || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = t.getBoundingClientRect();
+    const mid = box.left + box.width / 2;
+    for (const el of t.children) {
+      const r = el.getBoundingClientRect();
+      // p: -1 = one slide to the left of center, 0 = centered, 1 = one slide to the right
+      const p = Math.max(-1.5, Math.min(1.5, (r.left + r.width / 2 - mid) / (r.width + 24)));
+      const a = Math.min(Math.abs(p), 1);
+      el.style.setProperty('--s', (1 - 0.1 * a).toFixed(3));
+      el.style.setProperty('--o', (1 - 0.45 * a).toFixed(3));
+      el.style.setProperty('--mx', (-p * 28).toFixed(1) + 'px');
+      el.style.setProperty('--tx', (p * 44).toFixed(1) + 'px');
+    }
+  }, []);
   React.useEffect(() => {
-    sync();
-    window.addEventListener('resize', sync);
-    return () => window.removeEventListener('resize', sync);
-  }, [sync]);
+    const onResize = () => { sync(); parallax(); };
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [sync, parallax]);
+  const raf = React.useRef(0);
+  const onScroll = () => {
+    cancelAnimationFrame(raf.current);
+    raf.current = requestAnimationFrame(() => { sync(); parallax(); });
+  };
   const scrollByCard = dir => {
     const t = trackRef.current;
     const slide = t && t.firstElementChild;
@@ -111,7 +135,7 @@ export function Projects() {
     const gap = parseFloat(getComputedStyle(t).columnGap) || 0;
     t.scrollBy({ left: dir * (slide.getBoundingClientRect().width + gap), behavior: 'smooth' });
   };
-  return <section id="proyectos" style={{ borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-page)', paddingBlock: 'clamp(48px,5vw,80px)' }}>
+  return <section id="proyectos" className="crea-work" style={{ borderTop: '1px solid var(--border-subtle)', background: 'var(--bg-page)', paddingBlock: 'clamp(48px,5vw,80px)' }}>
     <div className="crea-container" style={{ display: 'grid', gap: 'var(--space-8)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 'var(--space-8)', flexWrap: 'wrap' }}>
         <div style={{ display: 'grid', gap: 14 }}>
@@ -123,7 +147,7 @@ export function Projects() {
           <CarouselNav onPrev={() => scrollByCard(-1)} onNext={() => scrollByCard(1)} canPrev={!edge.start} canNext={!edge.end} />
         </Reveal>
       </div>
-      <div ref={trackRef} className="crea-work-track" onScroll={sync} tabIndex={0} aria-label="Proyectos realizados">
+      <div ref={trackRef} className="crea-work-track" onScroll={onScroll} tabIndex={0} aria-label="Proyectos realizados">
         {CREA_PROJECTS.map(p => <div key={p.name} className="crea-work-slide"><WorkCard project={p} /></div>)}
       </div>
     </div>
