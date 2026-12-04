@@ -15,7 +15,15 @@ const DEFAULT_TOOLS = [
   { name: 'Slack', icon: TbBrandSlack },
 ];
 
-function ToolMark({ name, icon: Icon }) {
+function ToolMark({ name, icon: Icon, src }) {
+  if (src) {
+    // Brand logos are transparent PNGs, so they sit directly on the page background.
+    return React.createElement('span', {
+      style: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: 68, flexShrink: 0,
+        padding: '4px 10px' },
+    },React.createElement('img', { src, alt: name, loading: 'lazy', decoding: 'async', draggable: false,
+      style: { display: 'block', height: '100%', width: 'auto', maxWidth: 220, objectFit: 'contain' } }));
+  }
   return React.createElement('span', {
     style: { display: 'flex', alignItems: 'center', gap: 9, color: 'var(--text-muted)', opacity: .55 },
   },
